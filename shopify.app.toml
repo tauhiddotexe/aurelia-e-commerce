@@ -1,0 +1,22 @@
+name = "aurelia-atelier"
+client_id = "YOUR_CLIENT_ID"
+application_url = "https://aurelia-atelier.myshopify.com"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,read_content,read_customers,read_checkouts,read_orders"
+
+[auth]
+redirect_urls = [
+  "https://localhost:3000/account/authorize",
+  "https://*.vercel.app/account/authorize"
+]
+
+[customer_account]
+url = "https://shopify.com/authentication/YOUR_SHOP_ID/oauth"
+
+[webhooks]
+api_version = "2026-01"
+
+[pos]
+embedded = false

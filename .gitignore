@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+build/
+dist/
+.output/
+.vercel/
+.netlify/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docs (private documentation)
+docs/
+
+# Shopify
+.shopify/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dev.log
+
+# Testing
+coverage/
+
+# React Router auto-generated types
+.react-router/
+
+# Screenshots
+*.png
+
+# Misc
+*.tsbuildinfo
+h2_deploy_log.json
+
+# Local scripts (contain hardcoded tokens)
+scripts/
+
+# Local screenshots
+images/

@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Quiet Luxury */
+  --color-ink: #1A1A1A;
+  --color-cotton: #F5F0E8;
+  --color-graphite: #4A4A48;
+  --color-brass: #C49A6C;
+  --color-brass-light: #D4B08C;
+  --color-brass-dark: #A47A4C;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FAFAF8;
+  --color-border: #E8E4DC;
+  --color-border-subtle: #F0ECE4;
+
+  /* Dark Mode Palette */
+  --color-dark-bg: #111110;
+  --color-dark-surface: #1A1A18;
+  --color-dark-surface-elevated: #222220;
+  --color-dark-text: #EDEBE6;
+  --color-dark-text-secondary: #9A9890;
+  --color-dark-border: #2A2A28;
+  --color-dark-brass: #D4A87A;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-section-lg: 8rem;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-cotton);
+  line-height: 1.65;
+}
+
+/* Dark Mode */
+[data-theme="dark"] body {
+  color: var(--color-dark-text);
+  background-color: var(--color-dark-bg);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-brass);
+  color: white;
+}
+
+/* Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cotton);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-graphite);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Image Optimization */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Loading Skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-border-subtle) 25%,
+    var(--color-border) 50%,
+    var(--color-border-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
