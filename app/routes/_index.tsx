@@ -6,7 +6,7 @@ import {ProductCard} from '~/components/commerce/ProductCard';
 import {SITE_NAME} from '~/lib/constants';
 
 export const meta: MetaFunction = () => [
-  {title: `${SITE_NAME} - Curated Artisan Furniture`},
+  {title: `${SITE_NAME} | Curated Artisan Furniture`},
   {
     name: 'description',
     content:
@@ -68,89 +68,92 @@ export default function HomePage({
   const {featuredProducts, featuredCollections} = loaderData;
 
   return (
-    <main className="overflow-hidden">
-      <section className="relative flex min-h-dvh items-center justify-center bg-ink px-6">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(196,154,108,0.08)_0%,transparent_70%)]" />
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <ScrollReveal>
-            <p className="mb-6 font-body text-xs font-medium uppercase tracking-[0.3em] text-brass">
-              {SITE_NAME}
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h1 className="font-display text-5xl font-medium leading-[1.1] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-              Heirloom pieces for{' '}
-              <em className="font-display italic text-brass">
-                design-conscious
-              </em>{' '}
-              homes
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
-              Curated artisan furniture where master craftsmanship meets
-              considered design. Each piece is selected to elevate your space for
-              decades to come.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.3}>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                to="/collections"
-                className="inline-flex items-center justify-center bg-brass px-8 py-3.5 text-sm font-medium tracking-wide text-white transition-colors hover:bg-brass/90"
-              >
-                Explore Collections
-              </Link>
-              <Link
-                to="/journal"
-                className="inline-flex items-center justify-center border border-white/30 px-8 py-3.5 text-sm font-medium tracking-wide text-white transition-colors hover:border-white/60 hover:text-white"
-              >
-                Read Journal
-              </Link>
-            </div>
-          </ScrollReveal>
+    <main id="main-content" className="overflow-hidden">
+      {/* Hero — left-aligned, asymmetric */}
+      <section className="relative flex min-h-dvh items-center bg-ink px-6">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(184,149,106,0.06)_0%,transparent_60%)]" />
+        <div className="relative z-10 mx-auto max-w-7xl py-24 sm:py-32">
+          <div className="max-w-3xl">
+            <ScrollReveal>
+              <p className="mb-6 font-body text-xs font-medium uppercase tracking-[0.3em] text-brass">
+                {SITE_NAME}
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <h1 className="heading-display text-5xl text-white sm:text-6xl md:text-7xl lg:text-8xl">
+                Heirloom pieces for{' '}
+                <em className="heading-display italic text-brass">
+                  design-conscious
+                </em>{' '}
+                homes
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal delay={0.2}>
+              <p className="mt-8 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg">
+                Curated artisan furniture where master craftsmanship meets
+                considered design. Each piece is selected to elevate your space for
+                decades to come.
+              </p>
+            </ScrollReveal>
+            <ScrollReveal delay={0.3}>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                <Link
+                  to="/collections"
+                  className="btn-primary bg-brass text-white hover:bg-brass-dark"
+                >
+                  Explore Collections
+                </Link>
+                <Link
+                  to="/journal"
+                  className="btn-secondary border-white/30 text-white hover:bg-white hover:text-ink"
+                >
+                  Read Journal
+                </Link>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+        {/* Scroll indicator */}
+        <div className="absolute bottom-10 left-6">
           <ScrollReveal delay={0.5}>
-            <div className="flex flex-col items-center gap-2 text-white/40">
-              <span className="text-xs uppercase tracking-widest">Scroll</span>
-              <div className="h-10 w-px bg-white/20" />
+            <div className="flex items-center gap-3 text-white/40">
+              <div className="h-px w-8 bg-white/20" />
+              <span className="text-[10px] uppercase tracking-widest">Scroll</span>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
+      {/* Quote — editorial, left-aligned */}
       <section className="bg-cotton px-6 py-24 sm:py-32 md:py-40">
-        <div className="mx-auto max-w-3xl text-center">
-          <ScrollReveal>
-            <blockquote className="font-display text-3xl font-medium leading-snug tracking-tight text-ink sm:text-4xl md:text-5xl">
-              &ldquo;We believe furniture should outlive trends &mdash; crafted
-              with intention, inherited with pride.&rdquo;
-            </blockquote>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <p className="mt-8 font-body text-sm font-medium uppercase tracking-[0.2em] text-graphite">
-              &mdash; The Founders of {SITE_NAME}
-            </p>
-          </ScrollReveal>
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <ScrollReveal>
+              <blockquote className="heading-display text-3xl text-ink sm:text-4xl md:text-5xl">
+                &ldquo;We believe furniture should outlive trends. Crafted with
+                intention, inherited with pride.&rdquo;
+              </blockquote>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <p className="mt-8 text-sm font-medium uppercase tracking-[0.15em] text-graphite">
+                The Founders of {SITE_NAME}
+              </p>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
+      {/* Collections — asymmetric grid */}
       <section className="px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal>
             <div className="mb-12 flex items-end justify-between">
-              <div>
-                <p className="mb-3 font-body text-xs font-medium uppercase tracking-[0.3em] text-brass">
-                  Shop by Room
-                </p>
-                <h2 className="font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
-                  Featured Collections
-                </h2>
-              </div>
+              <h2 className="heading-section text-3xl text-ink sm:text-4xl">
+                Featured Collections
+              </h2>
               <Link
                 to="/collections"
-                className="hidden text-sm font-medium text-graphite underline underline-offset-4 transition-colors hover:text-ink sm:inline-block"
+                className="link-underline hidden text-sm font-medium text-graphite transition-colors hover:text-ink sm:inline-block"
               >
                 View all
               </Link>
@@ -168,11 +171,11 @@ export default function HomePage({
                     <img
                       src={collection.image.url}
                       alt={collection.image.altText || collection.title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center bg-graphite/10">
-                      <span className="font-display text-2xl text-graphite/40">
+                      <span className="heading-display text-2xl text-graphite/40">
                         {collection.title}
                       </span>
                     </div>
@@ -181,7 +184,7 @@ export default function HomePage({
                     className={`absolute inset-0 bg-gradient-to-t ${COLLECTION_GRADIENTS[index % COLLECTION_GRADIENTS.length]}`}
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                    <h3 className="font-display text-2xl font-medium text-white sm:text-3xl">
+                    <h3 className="heading-display text-2xl text-white sm:text-3xl">
                       {collection.title}
                     </h3>
                     <p className="mt-1 text-sm text-white/60">
@@ -196,21 +199,17 @@ export default function HomePage({
         </div>
       </section>
 
-      <section className="bg-cotton px-6 py-20 sm:py-28">
+      {/* Products — full-width grid */}
+      <section className="bg-surface-elevated px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal>
             <div className="mb-12 flex items-end justify-between">
-              <div>
-                <p className="mb-3 font-body text-xs font-medium uppercase tracking-[0.3em] text-brass">
-                  The Collection
-                </p>
-                <h2 className="font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
-                  Featured Pieces
-                </h2>
-              </div>
+              <h2 className="heading-section text-3xl text-ink sm:text-4xl">
+                Featured Pieces
+              </h2>
               <Link
-                to="/collections/all"
-                className="hidden text-sm font-medium text-graphite underline underline-offset-4 transition-colors hover:text-ink sm:inline-block"
+                to="/collections"
+                className="link-underline hidden text-sm font-medium text-graphite transition-colors hover:text-ink sm:inline-block"
               >
                 View all
               </Link>
@@ -227,134 +226,101 @@ export default function HomePage({
         </div>
       </section>
 
+      {/* Values — left-aligned with icons */}
       <section className="bg-ink px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal>
-            <p className="mb-4 text-center font-body text-xs font-medium uppercase tracking-[0.3em] text-brass">
-              Our Promise
-            </p>
-            <h2 className="mb-16 text-center font-display text-4xl font-medium tracking-tight text-white sm:text-5xl">
-              Built on Belief
-            </h2>
+            <div className="mb-16 max-w-xl">
+              <h2 className="heading-section text-3xl text-white sm:text-4xl">
+                Built on Belief
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/50">
+                Three principles guide every piece we curate.
+              </p>
+            </div>
           </ScrollReveal>
 
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-16">
-            <ScrollReveal delay={0}>
-              <div className="text-center">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center border border-brass/30">
-                  <svg
-                    className="h-7 w-7 text-brass"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-                    />
-                  </svg>
+            {[
+              {
+                icon: (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                ),
+                title: 'Curated',
+                description:
+                  'Every piece is hand-selected by our design team for its craftsmanship, material integrity, and enduring aesthetic.',
+              },
+              {
+                icon: (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                ),
+                title: 'Made to Last',
+                description:
+                  'Solid hardwoods, hand-finished metals, and time-honored joinery. Built to be passed down, not thrown away.',
+              },
+              {
+                icon: (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0H21a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" />
+                ),
+                title: 'White-Glove Delivery',
+                description:
+                  'Complimentary in-home delivery with full setup and packaging removal. We handle every detail.',
+              },
+            ].map((value, i) => (
+              <ScrollReveal key={value.title} delay={i * 0.1}>
+                <div>
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center border border-brass/30">
+                    <svg
+                      className="h-5 w-5 text-brass"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={1.5}
+                      stroke="currentColor"
+                    >
+                      {value.icon}
+                    </svg>
+                  </div>
+                  <h3 className="heading-section text-lg text-white">
+                    {value.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/50">
+                    {value.description}
+                  </p>
                 </div>
-                <h3 className="font-display text-2xl font-medium text-white">
-                  Curated
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/50">
-                  Every piece is hand-selected by our design team for its
-                  craftsmanship, material integrity, and enduring aesthetic. We
-                  say no far more than we say yes.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.1}>
-              <div className="text-center">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center border border-brass/30">
-                  <svg
-                    className="h-7 w-7 text-brass"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="font-display text-2xl font-medium text-white">
-                  Made to Last
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/50">
-                  Solid hardwoods, hand-finished metals, and time-honored joinery
-                  techniques. Our furniture is built to be passed down, not
-                  thrown away.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.2}>
-              <div className="text-center sm:col-span-2 lg:col-span-1">
-                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center border border-brass/30">
-                  <svg
-                    className="h-7 w-7 text-brass"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0H21a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="font-display text-2xl font-medium text-white">
-                  White-Glove Delivery
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/50">
-                  Complimentary in-home delivery with full setup and packaging
-                  removal. Our team handles every detail so you can enjoy the
-                  moment it arrives.
-                </p>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* Newsletter — minimal, centered */}
       <section className="px-6 py-20 sm:py-28">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-xl text-center">
           <ScrollReveal>
-            <p className="mb-3 font-body text-xs font-medium uppercase tracking-[0.3em] text-brass">
-              Stay Connected
-            </p>
-            <h2 className="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            <h2 className="heading-section text-3xl text-ink sm:text-4xl">
               Join the Atelier
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-graphite">
-              New arrivals, behind-the-scenes stories from our maker community,
-              and early access to limited editions.
+              New arrivals, behind-the-scenes stories, and early access to limited editions.
             </p>
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
             <form
               onSubmit={(e) => e.preventDefault()}
               className="mt-8 flex flex-col gap-3 sm:flex-row"
+              aria-label="Newsletter signup"
             >
+              <label htmlFor="home-email" className="sr-only">
+                Email address
+              </label>
               <input
+                id="home-email"
                 type="email"
                 placeholder="Your email address"
                 required
-                className="flex-1 border border-graphite/20 bg-transparent px-5 py-3.5 text-sm text-ink placeholder:text-graphite/50 focus:border-brass focus:outline-none"
+                className="flex-1 border border-graphite/20 bg-transparent px-5 py-3.5 text-sm text-ink placeholder:text-graphite/50 transition-colors focus:border-brass focus:outline-none focus:ring-1 focus:ring-brass"
               />
-              <button
-                type="submit"
-                className="bg-ink px-8 py-3.5 text-sm font-medium tracking-wide text-white transition-colors hover:bg-graphite"
-              >
+              <button type="submit" className="btn-primary">
                 Subscribe
               </button>
             </form>

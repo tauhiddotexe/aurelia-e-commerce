@@ -37,13 +37,20 @@ export function ProductCard({product, className}: ProductCardProps) {
           <Image
             data={product.image}
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-graphite">
             <span className="text-sm">No image</span>
           </div>
         )}
+
+        {/* Quick view overlay */}
+        <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-ink/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="mb-6 bg-white px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-ink">
+            Quick View
+          </span>
+        </div>
 
         {!product.availableForSale && (
           <div className="absolute left-4 top-4 bg-ink px-3 py-1 text-xs font-medium uppercase tracking-wider text-white">
@@ -52,7 +59,7 @@ export function ProductCard({product, className}: ProductCardProps) {
         )}
       </div>
 
-      <div className="mt-4 space-y-1">
+      <div className="mt-4 space-y-1.5">
         <h3 className="text-sm font-medium text-ink transition-colors group-hover:text-brass">
           {product.title}
         </h3>

@@ -4,6 +4,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  Link,
   isRouteErrorResponse,
   type RouteErrorResponse,
   type LoaderFunctionArgs,
@@ -32,13 +33,13 @@ export const links: LinksFunction = () => [
 export const meta: MetaFunction = () => [
   {charSet: 'utf-8'},
   {name: 'viewport', content: 'width=device-width, initial-scale=1'},
-  {title: 'Aurelia Atelier — Curated Artisan Furniture'},
+  {title: 'Aurelia Atelier | Curated Artisan Furniture'},
   {
     name: 'description',
-    content: 'Heirloom-quality mid-century modern and contemporary artisan furniture. Curated for design-conscious homes.',
+    content: 'Heirloom-quality mid-century modern and contemporary artisan furniture curated for design-conscious homes.',
   },
-  {name: 'theme-color', content: '#C49A6C'},
-  {property: 'og:title', content: 'Aurelia Atelier — Curated Artisan Furniture'},
+  {name: 'theme-color', content: '#B8956A'},
+  {property: 'og:title', content: 'Aurelia Atelier | Curated Artisan Furniture'},
   {property: 'og:description', content: 'Heirloom-quality mid-century modern and contemporary artisan furniture.'},
   {property: 'og:type', content: 'website'},
   {property: 'og:image', content: '/og-image.svg'},
@@ -55,6 +56,9 @@ export function Layout({children}: {children: React.ReactNode}) {
         <Links />
       </head>
       <body className="min-h-dvh font-body antialiased">
+        <a href="#main-content" className="skip-to-content">
+          Skip to content
+        </a>
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
@@ -80,14 +84,19 @@ export function ErrorBoundary({error}: {error: RouteErrorResponse}) {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-6 text-center">
-      <h1 className="font-display text-6xl font-medium tracking-tight text-ink">{title}</h1>
+      <h1 className="heading-display text-6xl text-ink">{title}</h1>
       <p className="mt-4 max-w-md text-graphite">{message}</p>
-      <a
-        href="/"
-        className="mt-8 inline-flex items-center gap-2 border border-brass px-6 py-3 text-sm font-medium text-brass transition-colors hover:bg-brass hover:text-white"
-      >
-        Return Home
-      </a>
+      <div className="mt-8 flex items-center gap-4">
+        <button
+          onClick={() => window.location.reload()}
+          className="btn-primary"
+        >
+          Try Again
+        </button>
+        <Link to="/" className="btn-secondary">
+          Return Home
+        </Link>
+      </div>
     </div>
   );
 }
